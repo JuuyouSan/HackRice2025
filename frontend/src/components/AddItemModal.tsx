@@ -20,7 +20,6 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ isOpen, onClose, onAddItem 
     name: '',
     quantity: '',
     unit: 'count', // Default to 'count'
-    imageUrl: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -92,7 +91,7 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ isOpen, onClose, onAddItem 
       name: formData.name.trim(),
       quantity: parseFloat(formData.quantity),
       unit: selectedUnit.abbreviation,
-      imageUrl: formData.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop'
+      imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop'
     };
 
     onAddItem(newItem);
@@ -104,7 +103,6 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ isOpen, onClose, onAddItem 
       name: '',
       quantity: '',
       unit: 'count',
-      imageUrl: ''
     });
     setErrors({});
     onClose();
@@ -170,19 +168,6 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ isOpen, onClose, onAddItem 
               </div>
               {errors.unit && <span className="error-message">{errors.unit}</span>}
             </div>
-          </div>
-
-
-          <div className="form-group">
-            <label htmlFor="imageUrl">Image URL (optional)</label>
-            <input
-              type="url"
-              id="imageUrl"
-              name="imageUrl"
-              value={formData.imageUrl}
-              onChange={handleInputChange}
-              placeholder="https://example.com/image.jpg"
-            />
           </div>
 
           <div className="modal-actions">
