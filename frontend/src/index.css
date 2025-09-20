@@ -1,0 +1,9 @@
+:root {
+    --color-background: #c1ccde;
+  }
+  
+  body {
+    background-color: var(--color-background);
+    margin: 0; 
+    padding: 0; 
+  }
