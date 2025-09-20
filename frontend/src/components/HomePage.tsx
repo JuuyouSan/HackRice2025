@@ -1,5 +1,5 @@
 import React from 'react';
-import PantryDisplay from './PantryDisplay';
+import PantryDisplay from './PantryDisplay.tsx';
 import './HomePage.css';
 
 const HomePage: React.FC = () => {
