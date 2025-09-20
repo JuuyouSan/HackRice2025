@@ -4,7 +4,7 @@ import { usePantryItems } from '../hooks/usePantryItems';
 import './HomePage.css';
 
 const HomePage: React.FC = () => {
-  const { items, loading, error, addItem, removeItem } = usePantryItems();
+  const { items, loading, error, addItem, removeItem, updateItem } = usePantryItems();
 
   return (
     <div className="home-page">
@@ -12,6 +12,7 @@ const HomePage: React.FC = () => {
         items={items}
         onAddItem={addItem}
         onRemoveItem={removeItem}
+        onUpdateItem={updateItem}
         loading={loading}
         error={error}
       />

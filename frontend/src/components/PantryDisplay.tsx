@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { type FoodItem } from '../types';
 import AddItemModal from './AddItemModal';
+import EditItemModal from './EditItemModal';
 import ConfirmationModal from './ConfirmationModal';
 import './PantryDisplay.css';
 
@@ -8,14 +9,17 @@ interface PantryDisplayProps {
   items: FoodItem[];
   onAddItem?: (item: Omit<FoodItem, 'id'>) => void;
   onRemoveItem?: (itemId: string) => void;
+  onUpdateItem?: (itemId: string, updates: Partial<FoodItem>) => void;
   loading?: boolean;
   error?: string | null;
 }
 
-const PantryDisplay: React.FC<PantryDisplayProps> = ({ items, onAddItem, onRemoveItem, loading, error }) => {
+const PantryDisplay: React.FC<PantryDisplayProps> = ({ items, onAddItem, onRemoveItem, onUpdateItem, loading, error }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
+  const [itemToEdit, setItemToEdit] = useState<FoodItem | null>(null);
 
   const handleAddItem = (item: Omit<FoodItem, 'id'>) => {
     onAddItem?.(item);
@@ -41,6 +45,22 @@ const PantryDisplay: React.FC<PantryDisplayProps> = ({ items, onAddItem, onRemov
   const handleCancelDelete = () => {
     setIsConfirmOpen(false);
     setItemToDelete(null);
+  };
+
+  const handleEditItem = (item: FoodItem) => {
+    setItemToEdit(item);
+    setIsEditModalOpen(true);
+  };
+
+  const handleSaveEdit = (itemId: string, updates: Partial<FoodItem>) => {
+    onUpdateItem?.(itemId, updates);
+    setIsEditModalOpen(false);
+    setItemToEdit(null);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditModalOpen(false);
+    setItemToEdit(null);
   };
 
   if (loading) {
@@ -97,13 +117,22 @@ const PantryDisplay: React.FC<PantryDisplayProps> = ({ items, onAddItem, onRemov
                   <h3 className="item-name">{item.name}</h3>
                   <p className="item-quantity">{item.quantity} {item.unit}</p>
                 </div>
-                <button 
-                  className="delete-btn"
-                  onClick={() => handleDeleteItem(item.id)}
-                  title="Delete item"
-                >
-                  🗑️
-                </button>
+                <div className="item-actions">
+                  <button 
+                    className="edit-btn"
+                    onClick={() => handleEditItem(item)}
+                    title="Edit item"
+                  >
+                    ✏️
+                  </button>
+                  <button 
+                    className="delete-btn"
+                    onClick={() => handleDeleteItem(item.id)}
+                    title="Delete item"
+                  >
+                    🗑️
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -114,6 +143,13 @@ const PantryDisplay: React.FC<PantryDisplayProps> = ({ items, onAddItem, onRemov
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onAddItem={handleAddItem}
+      />
+      
+      <EditItemModal
+        isOpen={isEditModalOpen}
+        item={itemToEdit}
+        onClose={handleCancelEdit}
+        onSave={handleSaveEdit}
       />
       
       <ConfirmationModal
