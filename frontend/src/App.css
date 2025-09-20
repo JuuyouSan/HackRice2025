@@ -1,0 +1,10 @@
+.app {
+  min-height: 100vh;
+  padding-bottom: 80px; /* Add padding to prevent content from being hidden behind fixed navbar */
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}

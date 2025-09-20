@@ -1,24 +1,21 @@
 import React from "react";
 import "./Navbar.css";
+import { LuCarrot } from "react-icons/lu";
+import { CiMoneyCheck1 } from "react-icons/ci";
 
-interface NavbarProperties {
-  userName?: string;
-  onLogout?: () => void;
-}
 
-const Navbar: React.FC<NavbarProperties> = ({ userName, onLogout }) => {
+const Navbar: React.FC = () => {
   return (
     <nav className="navbar">
-      <div className="navbar-brand">
-        <h1>PANTRY PAL</h1>
-      </div>
-      <div className="navbar-menu">
-        {userName && (
-            <div className="navbar-user">
-                <span>{userName}</span>
-            </div>
-        )}
-      </div>
+      <button className="nav-button home-button">
+        <span className="nav-icon"><LuCarrot /></span>
+        <span className="nav-label">Home</span>
+      </button>
+      <button className="nav-button spendings-button">
+        <span className="nav-icon"><CiMoneyCheck1 />
+        </span>
+        <span className="nav-label">Spendings</span>
+      </button>
     </nav>
   );
 };

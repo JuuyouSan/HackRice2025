@@ -3,11 +3,13 @@ import Navbar from './components/Navbar'
 import './index.css'; 
 
 function App() {
-  const userName = "John Doe";
   return (
-    <>
-      <Navbar userName={userName}/>
-    </>
+    <div className="app">
+      <main className="main-content">
+        <h1>Welcome to Pantry Pal!</h1>
+      </main>
+      <Navbar/>
+    </div>
   )
 }
 
