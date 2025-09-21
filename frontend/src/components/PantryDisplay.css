@@ -1,6 +1,7 @@
 .pantry-display {
-  width: 75%; /* 6/8th of screen width */
+  width: 100%;
   max-width: 800px;
+  height: calc(90vh - 4rem);
   background: white;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
