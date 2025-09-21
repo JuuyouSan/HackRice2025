@@ -1,0 +1,21 @@
+.home-page {
+  display: flex;
+  height: 90vh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  gap: 1rem;
+}
+
+.pantry-section {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.chat-section {
+  flex: 1;
+  padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+}
