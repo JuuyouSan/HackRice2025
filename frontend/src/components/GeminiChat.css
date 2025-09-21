@@ -97,6 +97,7 @@
   border-radius: 12px;
   word-wrap: break-word;
   line-height: 1.4;
+  white-space: pre-wrap; /* Preserve line breaks and whitespace */
 }
 
 .user-message .message-content {

@@ -19,7 +19,7 @@ function App() {
       case 'home':
         return <HomePage />;
       case 'spendings':
-        return <div className="main-content"><h1>Spendings Page</h1></div>;
+        return <div className="main-content"><h1>Spendings Page</h1><div>Coming soon!</div></div>;
       default:
         return <HomePage />;
     }
